@@ -13,6 +13,10 @@ const DosisProgramada     = require('./DosisProgramada');
 const RegistroDosis       = require('./RegistroDosis');
 const Notificacion        = require('./Notificacion');
 const Reporte             = require('./Reporte');
+const EventoSalud         = require('./EventoSalud');
+
+Usuario.hasMany(EventoSalud, { foreignKey: 'id_usuario', as: 'eventos' });
+EventoSalud.belongsTo(Usuario, { foreignKey: 'id_usuario', as: 'usuario' });
 
 // USUARIO ↔ ROL
 Usuario.belongsToMany(Rol, { through: UsuarioRol, foreignKey: 'id_usuario', otherKey: 'id_rol', as: 'roles' });
@@ -73,5 +77,5 @@ module.exports = {
   sequelize,
   Usuario, Rol, Especializacion, UsuarioRol, MedicoEspecializacion,
   Medicamento, Tratamiento, CuidadorPaciente,
-  Recordatorio, DosisProgramada, RegistroDosis, Notificacion, Reporte
+  Recordatorio, DosisProgramada, RegistroDosis, Notificacion, Reporte, EventoSalud
 };

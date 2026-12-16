@@ -1,6 +1,6 @@
 # Salud Time
 
-Aplicación web para el seguimiento de medicamentos y la adherencia a tratamientos.
+Aplicación web para organizar citas y actividades de salud, gestionar medicamentos y consultar la adherencia a tratamientos.
 
 - **Backend:** Node.js + Express + Sequelize.
 - **Base de datos:** PostgreSQL (única fuente de datos).
@@ -63,6 +63,19 @@ Cree las tablas y roles sin borrar datos existentes:
 npm run db:init
 ```
 
+Al actualizar una instalación anterior, ejecute también este comando en
+`backend` para crear la tabla `EVENTO_SALUD` y reinicie la API.
+
+En **Recordatorios → Citas y otros eventos**, elija un tipo, título, fecha,
+hora local y anticipación. El lugar es opcional. Inicio muestra los tres
+próximos eventos. Las páginas de la sesión muestran el aviso desde el momento
+elegido hasta el minuto de la cita. Los eventos cancelados se conservan en
+la agenda y se ocultan del calendario. Los eventos no afectan la adherencia.
+
+**Descargar .ics** permite importar una copia con alarma en un calendario
+compatible. Los avisos fuera de SaludTime dependen de ese calendario y de sus
+permisos. Si cambia o cancela la cita, actualice también la copia importada.
+
 Para pruebas aisladas puede usar una base cuyo nombre termine en `_test` o
 `_demo` y cargar datos de ejemplo. Este comando **elimina y recrea** sus tablas:
 
@@ -124,7 +137,8 @@ Abra **http://localhost:4000** en el navegador.
 | Panel             | `/principal.html`         | Resumen del día, dosis pendientes y confirmación.        |
 | Medicamentos      | `/medicamentos.html`      | Catálogo y creación de tratamientos del paciente.        |
 | Recordatorios     | `/recordatorios.html`     | Programación de horarios de los tratamientos.            |
-| Calendario        | `/calendario.html`        | Vista mensual y detalle de dosis por día.                |
+| Agenda personal   | `/recordatorios.html#agenda` | Citas, exámenes, controles, vacunas y otros eventos.   |
+| Calendario        | `/calendario.html`        | Vista mensual con eventos y dosis por día.               |
 | Reportes          | `/reporte.html`           | Generación, estadísticas y cumplimiento.                 |
 
 ## Endpoints principales
@@ -154,6 +168,10 @@ Authorization: Bearer <token>
 | GET    | `/api/recordatorios/tratamiento/:id`      | Recordatorios de un tratamiento.         |
 | POST   | `/api/recordatorios`                      | Crea un recordatorio.                    |
 | DELETE | `/api/recordatorios/:id`                  | Desactiva un recordatorio.               |
+| GET    | `/api/agenda`                             | Eventos de la cuenta autenticada.        |
+| POST   | `/api/agenda`                             | Crea un evento personal.                 |
+| PUT    | `/api/agenda/:id`                         | Edita o reprograma un evento propio.     |
+| PATCH  | `/api/agenda/:id/estado`                  | Marca como pendiente, realizado o cancelado. |
 | POST   | `/api/dosis/:id/confirmar`                | Confirma una dosis pendiente.            |
 | GET    | `/api/calendario/:id_usuario?mes=&anio=`  | Dosis agrupadas por día del mes.         |
 | GET    | `/api/calendario/:id_usuario/fecha?fecha=` | Dosis de una fecha.                     |

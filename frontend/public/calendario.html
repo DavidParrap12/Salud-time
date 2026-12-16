@@ -36,7 +36,7 @@
     <main>
         <div class="welcome-section">
             <h1>Calendario</h1>
-            <p>Consulta el cumplimiento de tus dosis por día.</p>
+            <p>Selecciona un día para ver tus dosis, citas y otros eventos.</p>
         </div>
 
         <div class="alert" id="mensaje" hidden></div>
@@ -59,6 +59,7 @@
                 <span><i class="dot done"></i> Tomadas</span>
                 <span><i class="dot pending"></i> Pendientes</span>
                 <span><i class="dot missed"></i> Omitidas</span>
+                <span><i class="dot evento"></i> Eventos de salud</span>
             </div>
 
             <p class="muted" id="resumenMes"></p>
@@ -66,8 +67,10 @@
 
         <section class="content-card" id="detalleDia" hidden>
             <div class="card-header">
-                <h2 id="tituloDetalle">Dosis del día</h2>
+                <h2 id="tituloDetalle">Agenda del día</h2>
+                <a href="recordatorios.html#agenda">Gestionar agenda →</a>
             </div>
+            <div class="med-list" id="eventosDia"></div>
             <div class="med-list" id="listaDetalle"></div>
         </section>
     </main>
@@ -77,6 +80,7 @@
     </footer>
 
     <script src="js/api.js"></script>
+    <script src="js/agenda.js"></script>
     <script src="js/calendario.js"></script>
 </body>
 </html>

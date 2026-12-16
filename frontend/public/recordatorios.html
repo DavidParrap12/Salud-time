@@ -36,9 +36,14 @@
     <main>
         <div class="welcome-section">
             <h1>Recordatorios</h1>
-            <p>Programa los horarios de tus tratamientos activos.</p>
+            <p>Organiza tus tratamientos, citas y actividades de salud.</p>
         </div>
 
+        <div class="agenda-tabs" aria-label="Tipo de recordatorio">
+            <a href="#medicamentos">Medicamentos</a>
+            <a href="#agenda">Citas y otros eventos</a>
+        </div>
+        <div id="panelMedicamentos">
         <div class="alert" id="mensaje" hidden></div>
 
         <div class="page-grid">
@@ -112,6 +117,63 @@
                 </div>
             </section>
         </div>
+        </div>
+        <div id="panelAgenda" hidden>
+            <div id="mensajeAgenda" role="status" hidden></div>
+            <div class="page-grid">
+                <section class="content-card">
+                    <div class="card-header"><h2 id="tituloEvento">Nuevo evento</h2></div>
+                    <form id="formEvento" class="form-grid" novalidate>
+                        <div class="form-field form-field-full">
+                            <label for="tipoEvento">Tipo de evento</label>
+                            <select id="tipoEvento" name="tipo"></select>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="nombreEvento">Título</label>
+                            <input id="nombreEvento" name="titulo" maxlength="120" placeholder="Ej. Consulta de oftalmología" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="fechaEvento">Fecha</label>
+                            <input type="date" name="fecha" id="fechaEvento" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="horaEvento">Hora</label>
+                            <input type="time" name="hora" id="horaEvento" required>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="lugarEvento">Lugar (opcional)</label>
+                            <input id="lugarEvento" name="lugar" maxlength="180" placeholder="Ej. Centro médico, consultorio 204">
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="avisoEvento">Avisarme</label>
+                            <select id="avisoEvento" name="aviso_minutos">
+                                <option value="15">15 minutos antes</option>
+                                <option value="30">30 minutos antes</option>
+                                <option value="60" selected>1 hora antes</option>
+                                <option value="120">2 horas antes</option>
+                                <option value="1440">1 día antes</option>
+                            </select>
+                            <p class="muted small">El aviso aparece mientras usas SaludTime. Para recibirlo fuera de la aplicación, descarga el evento e impórtalo en tu calendario.</p>
+                        </div>
+                        <div class="form-actions form-field-full">
+                            <button class="btn-primary" type="submit">Guardar evento</button>
+                            <button class="btn-secondary" type="button" id="cancelarEdicion" hidden>Cancelar edición</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="content-card">
+                    <div class="card-header">
+                        <h2>Mi agenda</h2>
+                        <select aria-label="Filtrar eventos" id="filtroAgenda">
+                            <option value="PENDIENTE">Pendientes</option>
+                            <option value="REALIZADO">Realizados</option>
+                            <option value="CANCELADO">Cancelados</option>
+                        </select>
+                    </div>
+                    <div id="listaEventos" class="med-list">Cargando eventos...</div>
+                </section>
+            </div>
+        </div>
     </main>
 
     <footer>
@@ -119,6 +181,8 @@
     </footer>
 
     <script src="js/api.js"></script>
+    <script src="js/agenda.js"></script>
+    <script src="js/eventos.js"></script>
     <script src="js/recordatorios.js"></script>
 </body>
 </html>

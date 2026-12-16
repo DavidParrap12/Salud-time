@@ -4,7 +4,7 @@
  * API_URL debe apuntar al servidor del frontend (por ejemplo, http://localhost:4000).
  */
 const assert = require('node:assert/strict');
-const { sequelize, Usuario, Medicamento, Tratamiento, Recordatorio, DosisProgramada, RegistroDosis } = require('../src/models');
+const { sequelize, Usuario, Medicamento, Tratamiento, Recordatorio, DosisProgramada, RegistroDosis, EventoSalud } = require('../src/models');
 
 if (!process.env.DB_NAME?.endsWith('_test')) {
   console.error('La prueba solo se ejecuta con DB_NAME terminado en _test.');
@@ -91,6 +91,33 @@ async function main() {
     method: 'POST', body: { correo: otroCorreo, contrasena: 'ClavePrueba123' }
   });
   const otroToken = otroLogin.payload.data.token;
+  const evento = {
+    tipo: 'CITA', titulo: 'Consulta de control', fecha: fechaLocal(), hora: '10:30',
+    lugar: 'Consultorio 204', aviso_minutos: 60, id_usuario: otroRegistro.payload.data.id_usuario
+  };
+  assert.equal((await pedir('/api/agenda')).status, 401);
+  const invalido = await pedir('/api/agenda', { method: 'POST', token, body: { ...evento, fecha: '2026-02-30' } });
+  assert.equal(invalido.status, 400);
+  const cita = await pedir('/api/agenda', { method: 'POST', token, body: evento });
+  assert.equal(cita.status, 201, JSON.stringify(cita.payload));
+  const idEvento = cita.payload.data.id_evento;
+  const ruta = `/api/agenda/${idEvento}`;
+  const fila = await EventoSalud.findByPk(idEvento);
+  assert.equal(fila.id_usuario, idPaciente, 'Debe tomar el propietario del token');
+  assert.deepEqual((await pedir('/api/agenda', { token: otroToken })).payload.data, []);
+  assert.equal((await pedir(ruta, { method: 'PUT', token: otroToken, body: evento })).status, 404);
+  const estado = { method: 'PATCH', body: { estado: 'CANCELADO' } };
+  assert.equal((await pedir(ruta + '/estado', { ...estado, token: otroToken })).status, 404);
+  assert.equal((await pedir(ruta, { method: 'PUT', token, body: { ...evento, hora: '14:15' } })).status, 200);
+  const agenda = await pedir('/api/agenda', { token });
+  assert.equal(agenda.payload.data[0].hora, '14:15:00');
+  assert.equal(agenda.payload.data[0].estado, 'PENDIENTE');
+  for (const nuevo of ['CANCELADO', 'PENDIENTE', 'REALIZADO']) {
+    const cambio = await pedir(ruta + '/estado', { method: 'PATCH', token, body: { estado: nuevo } });
+    assert.equal(cambio.status, 200, JSON.stringify(cambio.payload));
+    assert.equal((await fila.reload()).estado, nuevo);
+  }
+  console.log('OK: agenda privada, validación, reprogramación y estados.');
   const otro = await pedir(`/api/dashboard/${idPaciente}`, { token: otroToken });
   assert.equal(otro.status, 403, 'No debe leer el dashboard de otro paciente');
   const confirmarAjena = await pedir(`/api/dosis/${dosis.id_dosis_programada}/confirmar`, {

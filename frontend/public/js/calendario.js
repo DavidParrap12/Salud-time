@@ -57,9 +57,31 @@
     return ctx?.medicamento?.nombre || 'Medicamento';
   }
 
+  function eventosDelDia(fecha) {
+    return Agenda.lista().filter(e => e.fecha === fecha && e.estado !== 'CANCELADO');
+  }
+
+  function pintarEventos() {
+    grid.querySelectorAll('[data-fecha]').forEach(boton => {
+      boton.querySelector('.dia-eventos')?.remove();
+      const cantidad = eventosDelDia(boton.dataset.fecha).length;
+      if (!cantidad) return;
+      boton.insertAdjacentHTML('beforeend', `<span class="dia-eventos"><i class="dot evento"></i> ${cantidad}<span class="day-info"> ${cantidad === 1 ? 'evento' : 'eventos'}</span></span>`);
+    });
+    if (!detalle.hidden) pintarEventosDetalle();
+  }
+  document.addEventListener('agendaActualizada', pintarEventos);
+
+  function pintarEventosDetalle() {
+    const eventos = eventosDelDia(detalle.dataset.fecha);
+    document.getElementById('eventosDia').innerHTML = eventos.map(e => Agenda.ficha(e)).join('');
+  }
+
   function pintarDetalle(fecha, dosis) {
-    tituloDetalle.textContent = `Dosis del ${SaludTime.formatearFecha(fecha)}`;
+    tituloDetalle.textContent = `Agenda del ${SaludTime.formatearFecha(fecha)}`;
+    detalle.dataset.fecha = fecha;
     detalle.hidden = false;
+    pintarEventosDetalle();
 
     listaDetalle.innerHTML = dosis.length
       ? dosis
@@ -146,6 +168,7 @@
     }
 
     grid.innerHTML = html;
+    pintarEventos();
     resumen.textContent = totalDosis
       ? `Este mes: ${totalDosis} ${totalDosis === 1 ? 'dosis programada' : 'dosis programadas'}, ${totalTomadas} ${totalTomadas === 1 ? 'tomada' : 'tomadas'} y ${totalOmitidas} ${totalOmitidas === 1 ? 'omitida' : 'omitidas'}.`
       : 'Este mes no tienes dosis programadas.';

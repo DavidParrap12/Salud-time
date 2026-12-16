@@ -846,6 +846,74 @@ button:disabled {
     color: #3c4a43;
 }
 
+/* Agenda de salud */
+.agenda-tabs, .evento-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.agenda-tabs { margin-bottom: 20px; }
+.agenda-tabs a, #filtroAgenda {
+    background: white;
+    border: 1px solid #c9ded6;
+    border-radius: 9px;
+    color: #0a5845;
+    font: 600 13px 'Inter', sans-serif;
+    padding: 10px 14px;
+    text-decoration: none;
+}
+.agenda-tabs a[aria-current] { background: #0f6e56; color: white; }
+.agenda-tabs a:hover { border-color: #0f6e56; }
+.agenda-inicio, .aviso-agenda { margin-bottom: 20px; }
+.aviso-agenda a {
+    display: block;
+    background: #fff3d9;
+    border-left: 4px solid #da9217;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 6px;
+    font-size: 14px;
+    color: #704612;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.aviso-agenda a:hover { text-decoration: underline; }
+.page-grid > .content-card + .content-card { margin-top: 0; }
+.evento {
+    display: flex;
+    align-items: flex-start;
+    padding: 16px;
+    gap: 16px;
+    border: 1px solid #dce7ec;
+    border-radius: 10px;
+    background: #f6f9fc;
+}
+.evento-hora {
+    display: grid;
+    gap: 4px;
+    text-align: center;
+    color: #235681;
+    font-size: 12px;
+    padding-top: 4px;
+}
+.evento-hora strong { font-size: 19px; }
+.evento .med-info { overflow-wrap: anywhere; }
+.evento .med-name { margin: 4px 0; font-size: 15px; }
+.evento .med-dose { color: #536474; }
+.evento-acciones { margin-top: 12px; }
+.evento-acciones .btn-small { padding: 7px 9px; }
+#formEvento .muted { line-height: 1.5; }
+#eventosDia:not(:empty) { margin-bottom: 12px; }
+.dot.evento { background: #386da6; }
+.dia-eventos, .dia-eventos .day-info { font-size: 11px; color: #235681; }
+.calendar-legend { flex-wrap: wrap; }
+@media (max-width: 600px) {
+    .agenda-tabs a { padding: 10px; font-size: 12px; }
+    .evento { padding: 12px; gap: 10px; flex-wrap: wrap; }
+    .evento .med-info { min-width: 130px; }
+    .card-header { flex-wrap: wrap; gap: 8px; }
+}
+
 /* ===== REPORTES ===== */
 .report-history {
     display: grid;

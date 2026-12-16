@@ -12,6 +12,7 @@ const errorHandler = require('./src/middlewares/errorHandler');
 // Cada controller define sus propios endpoints y expone un router.
 const health = require('./src/controllers/healthController');
 const auth = require('./src/controllers/authController');
+const agenda = require('./src/controllers/agendaController');
 const calendario = require('./src/controllers/calendarioController');
 const cuidador = require('./src/controllers/cuidadorController');
 const dashboard = require('./src/controllers/dashboardController');
@@ -50,6 +51,7 @@ app.use('/api/usuarios', usuario);
 app.use('/api/medicamentos', medicamento);
 app.use('/api/tratamientos', tratamiento);
 app.use('/api/recordatorios', recordatorio);
+app.use('/api/agenda', agenda);
 app.use('/api/dosis', dosis);
 app.use('/api/calendario', calendario);
 app.use('/api/dashboard', dashboard);
